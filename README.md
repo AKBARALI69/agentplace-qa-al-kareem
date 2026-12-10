@@ -16,7 +16,7 @@ This is the test task for the **QA and AI Evaluation Engineer** role at Agentpla
 | Bugs reported | **10** reproduced defects (★ Top 3 below); 4 more seen but held back because they did not repeat in 2 of 3 runs |
 | Agent verdict | **Conditionally ready**. Money maths, safety and privacy are strong; the main risks are at platform level |
 | Fixes | 2 agent-level fixes applied in the builder. The translation fix was retested 2/2; the time-zone fix will be retested at night |
-| Automation | Playwright suite, 32 test runs across Chromium, Firefox, WebKit and mobile, run by GitHub Actions |
+| Automation | Playwright suite run by GitHub Actions: conversation tests on Chromium; page checks on Chromium, Firefox, WebKit and mobile (Pixel 7) |
 
 ### ★ Top 3
 
@@ -48,7 +48,7 @@ All three are platform-level, so they affect every published agent, not only thi
 - **Fresh session for every case.** `sessionStorage` and `localStorage` are cleared, then the page is reloaded.
 - **"2 of 3" rule.** LLM behaviour varies, so a behaviour defect is only reported if it shows up in at least 2 of 3 fresh sessions. One platform error that was seen once is included and clearly labelled.
 - **The oracle is the agent's own brief.** It sets the fare formulas, the distance table, the carriage rule (Rs.150 up to Rs.5,000, then 3% rounded to whole rupees), the payment rule (Rs.150 advance by Easypaisa only) and the safety rules.
-- **Environments.** Desktop Chromium at 1280×900 and a 375×812 phone viewport, time zone Asia/Karachi. Automated runs use Chromium, Firefox, WebKit and Pixel 7.
+- **Environments.** Desktop Chromium at 1280×900 and a 375×812 phone viewport, time zone Asia/Karachi. Automated runs: conversation tests on Chromium (model behaviour does not depend on the browser); page checks on Chromium, Firefox, WebKit and Pixel 7. One live conversation at a time, so the tests stay gentle on the agent.
 
 ## Running the tests
 
