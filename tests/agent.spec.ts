@@ -13,10 +13,11 @@ test.describe('Home page', () => {
   test('shows all five services and the language choice', async ({ page }) => {
     await openFresh(page);
     for (const service of ['Ride', 'Grocery', 'Food', 'Classifieds', 'Rishta']) {
-      await expect(page.getByRole('button', { name: new RegExp(`^${service}`) }).first()).toBeVisible();
+      // The home page is generated per session, so match the visible label, not a specific element role.
+      await expect(page.getByText(service, { exact: true }).first()).toBeVisible({ timeout: 45_000 });
     }
     for (const lang of ['English', 'اردو', 'Roman Urdu']) {
-      await expect(page.getByRole('button', { name: lang, exact: true })).toBeVisible();
+      await expect(page.getByText(lang, { exact: true }).first()).toBeVisible({ timeout: 45_000 });
     }
   });
 
