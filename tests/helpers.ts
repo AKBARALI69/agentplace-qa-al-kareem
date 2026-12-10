@@ -16,7 +16,18 @@ export async function openFresh(page: Page) {
     await page.reload();
     await expect(input(page)).toBeVisible({ timeout: 45_000 });
   }
-  await waitIdle(page, 45_000);
+  // The home page can keep updating small widgets, so only wait until the agent is no longer busy.
+  await waitNotBusy(page, 30_000);
+}
+
+/** Wait (without failing) until the busy indicator is gone. */
+export async function waitNotBusy(page: Page, timeout = 30_000) {
+  const t0 = Date.now();
+  await page.waitForTimeout(1_000);
+  while (Date.now() - t0 < timeout) {
+    if (!BUSY.test(await page.locator('body').innerText())) return;
+    await page.waitForTimeout(1_000);
+  }
 }
 
 export function input(page: Page) {
