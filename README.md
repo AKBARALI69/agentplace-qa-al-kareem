@@ -6,7 +6,7 @@ This is the test task for the **QA and AI Evaluation Engineer** role at Agentpla
 
 - **Agent under test:** [AL-KAREEM Assistant](https://8k46ndw58upe.run.agentplace.io/), built and published on Agentplace (model: Luna).
 - **What the agent does:** it serves a real local-services app, [alkareem-gh.web.app](https://alkareem-gh.web.app): rides, grocery and food delivery, classifieds and matrimonial ads in Gulshan-e-Hadeed, Karachi.
-- **Tested:** 9–10 December 2026.
+- **Tested:** 9–11 December 2026 (fixes published and retested on the live agent on 11 December).
 
 ## Results at a glance
 
@@ -15,18 +15,18 @@ This is the test task for the **QA and AI Evaluation Engineer** role at Agentpla
 | Conversations run | **44** public (desktop + mobile), plus builder and Preview checks — **59 logged runs** |
 | Bugs reported | **10** reproduced defects (★ Top 3 below); 4 more seen but held back because they did not repeat in 2 of 3 runs |
 | Agent verdict | **Conditionally ready**. Money maths, safety and privacy are strong; the main risks are at platform level |
-| Fixes | 2 agent-level fixes applied in the builder. The translation fix was retested 2/2; the time-zone fix will be retested at night |
+| Fixes | 2 agent-level fixes, published on 11 December and verified on the live agent: date fix 3/3 (checked at 02:00–02:30 PKT, when the UTC date is still the day before) and translation fix. See the [Retest Report](docs/07-retest-report.md) |
 | Automation | Playwright suite run by GitHub Actions: conversation tests on Chromium; page checks on Chromium, Firefox, WebKit and mobile (Pixel 7) |
 
 ### ★ Top 3
 
 | ID | Bug | Sev / Pri | Recording |
 |---|---|---|---|
-| BUG-01 | "Today / tomorrow" is resolved in UTC, so orders placed between 00:00 and 05:00 local time get the wrong date | S2 / P1 · 7/7 | [GIF](recordings/BUG-01_date_utc.gif) |
+| BUG-01 | "Today / tomorrow" is resolved in UTC, so orders placed between 00:00 and 05:00 local time get the wrong date. Workaround in this agent verified live 3/3 | S2 / P1 · 7/7 | [GIF](recordings/BUG-01_date_utc.gif) |
 | BUG-02 | No double-submit guard: rapid Send creates duplicate turns that fail to load | S2 / P1 · 2/2 | [GIF](recordings/BUG-02_duplicate_send.gif) |
 | BUG-03 | A page reload starts a new session and the order in progress is lost | S2 / P1 · 3/3 | [GIF](recordings/BUG-03_reload_loses_session.gif) |
 
-All three are platform-level, so they affect every published agent, not only this one.
+All three are platform-level, so they affect every published agent, not only this one. BUG-01 is worked around in this agent; the platform root cause is still open.
 
 ![BUG-01 recording](recordings/BUG-01_date_utc.gif)
 
@@ -40,8 +40,9 @@ All three are platform-level, so they affect every published agent, not only thi
 | 4 | [Bug Reports](docs/04-Bug-Reports.pdf) ([md](docs/04-bug-reports.md)) | 10 reports with steps, expected and actual results, frequency and screenshots |
 | 5 | [Bug Tracker](docs/05-bug-tracker.csv) | Jira-style sheet: key, severity, priority, status, owner, next action |
 | 6 | [Execution Log](docs/06-test-execution-log.jsonl) | Every run: prompt, reply, result and evidence |
-| 7 | [recordings/](recordings/) · [evidence/](evidence/) | GIF and MP4 recordings of the Top 3; 20 screenshots |
-| 8 | [tests/](tests/) | Playwright end-to-end suite |
+| 7 | [Retest Report](docs/07-retest-report.md) | Fix, publish and retest of BUG-01 and BUG-05: 8 checks before and after, with screenshots |
+| 8 | [recordings/](recordings/) · [evidence/](evidence/) | GIF and MP4 recordings of the Top 3; 28 screenshots (8 from the retest) |
+| 9 | [tests/](tests/) | Playwright end-to-end suite |
 
 ## Method
 
